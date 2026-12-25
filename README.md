@@ -26,3 +26,9 @@ vp test
 # Generate one kind and run the checks of its CI
 node packages/create/scripts/smoke.ts spa
 ```
+
+## Release
+
+1. Run `pnpm changeset` in the pull request that changes a package.
+2. Merge it. The publish workflow opens a "Version Packages" pull request.
+3. Merge that one. The workflow publishes to npm with trusted publishing.
