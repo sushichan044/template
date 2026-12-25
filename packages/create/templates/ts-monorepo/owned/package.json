@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
-    "@changesets/cli": "3.1.0",
+    "@changesets/cli": "3.2.0",
     "@sushichan044/vite-config": "catalog:dev",
     "@virtual-live-lab/tsconfig": "catalog:dev",
     "pkg-pr-new": "catalog:dev",
