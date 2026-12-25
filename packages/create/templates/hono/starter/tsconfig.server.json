@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+
+  "include": [
+    ".types/server-env.d.ts",
+    ".react-router/types/+future.ts",
+    ".react-router/types/+server-build.d.ts",
+    "server/**/*",
+    "app/**/*.server.*",
+    "app/**/.server/**/*"
+  ],
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2022"],
+    "types": [],
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "noImplicitReturns": false
+  }
+}

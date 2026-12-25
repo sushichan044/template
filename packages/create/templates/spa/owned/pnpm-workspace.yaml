@@ -1,0 +1,33 @@
+catalogs:
+  dev:
+    "@sushichan044/vite-config": 0.0.0
+    "@types/node": 26.6.12
+    "@virtual-live-lab/tsconfig": 2.1.23
+    oxc-transform-react: 0.163.0
+    typescript: 7.0.2
+    vite-plus: 1.11.1
+    vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+    vitest: 5.1.2
+
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - "@sushichan044/*"
+  - vite-plus
+  - "@voidzero-dev/*"
+  - oxlint
+  - "@oxlint/*"
+  - tsrs
+  - "@tsrs/*"
+  - oxfmt
+  - "@oxfmt/*"
+  - vitest
+  - "@vitest/*"
+
+blockExoticSubdeps: true
+
+overrides:
+  vite@*: catalog:dev
+  vitest@*: catalog:dev
+
+allowBuilds:
+  workerd: true

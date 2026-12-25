@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-env
+
+      - run: vp run generate
+
+      - run: vp check
+
+      - run: vp run knip
+
+      - run: vp test --project node
+
+  browser:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 10
+    container:
+      # Playwright image matching the `playwright` package version, with browsers preinstalled.
+      image: mcr.microsoft.com/playwright:v__PLAYWRIGHT_VERSION__-resolute
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-env
+
+      - run: vp test --project browser

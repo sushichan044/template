@@ -1,0 +1,24 @@
+{
+  "name": "template",
+  "version": "0.0.0",
+  "private": true,
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "pkg-pr-new": "pkg-pr-new publish --compact --comment=update --pnpm",
+    "build": "vp run -r build",
+    "release": "vp run -r build && changeset publish",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.1.0",
+    "@virtual-live-lab/tsconfig": "catalog:dev",
+    "pkg-pr-new": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite-plus": "catalog:dev"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

@@ -1,0 +1,10 @@
+.DS_Store
+/node_modules/
+*.tsbuildinfo
+/.react-router/
+/build/
+/.vitest/
+.env*
+!.env.example
+/.cloudflare/
+/.wrangler/

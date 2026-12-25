@@ -1,0 +1,60 @@
+{
+  "name": "@sushichan044/create",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Bingo template that starts and updates TypeScript, Cloudflare and Go repositories.",
+  "keywords": [],
+  "homepage": "https://github.com/sushichan044/template#readme",
+  "bugs": {
+    "url": "https://github.com/sushichan044/template/issues"
+  },
+  "license": "",
+  "author": {
+    "name": "sushichan044",
+    "url": "https://github.com/sushichan044"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sushichan044/template.git",
+    "directory": "packages/create"
+  },
+  "funding": "https://github.com/sponsors/sushichan044",
+  "bin": "./dist/index.mjs",
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "prepublishOnly": "vp pack",
+    "build": "vp pack"
+  },
+  "dependencies": {
+    "bingo": "0.18.1",
+    "semver": "7.7.3",
+    "yaml": "2.8.2",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "@types/semver": "7.7.1",
+    "@virtual-live-lab/tsconfig": "catalog:dev",
+    "publint": "catalog:dev",
+    "typescript": "catalog:dev",
+    "unplugin-unused": "catalog:dev",
+    "vite-plus": "catalog:dev"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}

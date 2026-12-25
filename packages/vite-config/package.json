@@ -1,0 +1,62 @@
+{
+  "name": "@sushichan044/vite-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared Vite+ settings for libraries and React Router apps.",
+  "keywords": [],
+  "homepage": "https://github.com/sushichan044/template#readme",
+  "bugs": {
+    "url": "https://github.com/sushichan044/template/issues"
+  },
+  "license": "",
+  "author": {
+    "name": "sushichan044",
+    "url": "https://github.com/sushichan044"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sushichan044/template.git",
+    "directory": "packages/vite-config"
+  },
+  "funding": "https://github.com/sponsors/sushichan044",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./lib": {
+      "types": "./dist/lib.d.mts",
+      "import": "./dist/lib.mjs"
+    },
+    "./web": {
+      "types": "./dist/web.d.mts",
+      "import": "./dist/web.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "prepublishOnly": "vp pack",
+    "build": "vp pack"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "@virtual-live-lab/tsconfig": "catalog:dev",
+    "publint": "catalog:dev",
+    "typescript": "catalog:dev",
+    "unplugin-unused": "catalog:dev",
+    "vite-plus": "catalog:dev"
+  },
+  "peerDependencies": {
+    "vite-plus": ">=1.11.0"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}

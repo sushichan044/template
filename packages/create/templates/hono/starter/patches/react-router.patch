@@ -1,0 +1,96 @@
+diff --git a/dist/development/lib/dom/ssr/routes-test-stub.d.ts b/dist/development/lib/dom/ssr/routes-test-stub.d.ts
+index b999d8968e1e1a635e516f9ca4c2b35e27dec121..decf595f2e82414166a6d9e35a9b7f09b58e209a 100644
+--- a/dist/development/lib/dom/ssr/routes-test-stub.d.ts
++++ b/dist/development/lib/dom/ssr/routes-test-stub.d.ts
+@@ -48,6 +48,10 @@ interface RoutesTestStubProps {
+    * Future flags mimicking the settings in react-router.config.ts
+    */
+   future?: Partial<FutureConfig>;
++  /**
++   * Forwarded to `<RouterProvider useTransitions>`.
++   */
++  useTransitions?: boolean;
+ }
+ /**
+  * Creates a React component that renders the provided routes in a test-friendly
+@@ -69,7 +73,8 @@ declare function createRoutesStub(routes: StubRouteObject[], _context?: RouterCo
+   initialEntries,
+   initialIndex,
+   hydrationData,
+-  future
++  future,
++  useTransitions
+ }: RoutesTestStubProps) => React$1.JSX.Element;
+ //#endregion
+ export { RoutesTestStubProps, createRoutesStub };
+\ No newline at end of file
+diff --git a/dist/development/lib/dom/ssr/routes-test-stub.js b/dist/development/lib/dom/ssr/routes-test-stub.js
+index 79164e811ee877f5b3e5d88bd9c156b9bec5680b..cb13405aa738cab14adec72daca5a40cf7f97c07 100644
+--- a/dist/development/lib/dom/ssr/routes-test-stub.js
++++ b/dist/development/lib/dom/ssr/routes-test-stub.js
+@@ -30,7 +30,7 @@ import * as React$1 from "react";
+ * @returns A React component that renders the test router.
+ */
+ function createRoutesStub(routes, _context) {
+-	return function RoutesTestStub({ initialEntries, initialIndex, hydrationData, future }) {
++	return function RoutesTestStub({ initialEntries, initialIndex, hydrationData, future, useTransitions }) {
+ 		let routerRef = React$1.useRef(null);
+ 		let frameworkContextRef = React$1.useRef(null);
+ 		if (routerRef.current == null || frameworkContextRef.current == null) {
+@@ -59,7 +59,7 @@ function createRoutesStub(routes, _context) {
+ 				hydrationData
+ 			});
+ 		}
+-		return /* @__PURE__ */ React$1.createElement(FrameworkContext.Provider, { value: frameworkContextRef.current }, /* @__PURE__ */ React$1.createElement(RouterProvider, { router: routerRef.current }));
++		return /* @__PURE__ */ React$1.createElement(FrameworkContext.Provider, { value: frameworkContextRef.current }, /* @__PURE__ */ React$1.createElement(RouterProvider, { router: routerRef.current, useTransitions }));
+ 	};
+ }
+ function processRoutes(routes, context, manifest, routeModules, parentId) {
+diff --git a/dist/production/lib/dom/ssr/routes-test-stub.d.ts b/dist/production/lib/dom/ssr/routes-test-stub.d.ts
+index b999d8968e1e1a635e516f9ca4c2b35e27dec121..decf595f2e82414166a6d9e35a9b7f09b58e209a 100644
+--- a/dist/production/lib/dom/ssr/routes-test-stub.d.ts
++++ b/dist/production/lib/dom/ssr/routes-test-stub.d.ts
+@@ -48,6 +48,10 @@ interface RoutesTestStubProps {
+    * Future flags mimicking the settings in react-router.config.ts
+    */
+   future?: Partial<FutureConfig>;
++  /**
++   * Forwarded to `<RouterProvider useTransitions>`.
++   */
++  useTransitions?: boolean;
+ }
+ /**
+  * Creates a React component that renders the provided routes in a test-friendly
+@@ -69,7 +73,8 @@ declare function createRoutesStub(routes: StubRouteObject[], _context?: RouterCo
+   initialEntries,
+   initialIndex,
+   hydrationData,
+-  future
++  future,
++  useTransitions
+ }: RoutesTestStubProps) => React$1.JSX.Element;
+ //#endregion
+ export { RoutesTestStubProps, createRoutesStub };
+\ No newline at end of file
+diff --git a/dist/production/lib/dom/ssr/routes-test-stub.js b/dist/production/lib/dom/ssr/routes-test-stub.js
+index 79164e811ee877f5b3e5d88bd9c156b9bec5680b..cb13405aa738cab14adec72daca5a40cf7f97c07 100644
+--- a/dist/production/lib/dom/ssr/routes-test-stub.js
++++ b/dist/production/lib/dom/ssr/routes-test-stub.js
+@@ -30,7 +30,7 @@ import * as React$1 from "react";
+ * @returns A React component that renders the test router.
+ */
+ function createRoutesStub(routes, _context) {
+-	return function RoutesTestStub({ initialEntries, initialIndex, hydrationData, future }) {
++	return function RoutesTestStub({ initialEntries, initialIndex, hydrationData, future, useTransitions }) {
+ 		let routerRef = React$1.useRef(null);
+ 		let frameworkContextRef = React$1.useRef(null);
+ 		if (routerRef.current == null || frameworkContextRef.current == null) {
+@@ -59,7 +59,7 @@ function createRoutesStub(routes, _context) {
+ 				hydrationData
+ 			});
+ 		}
+-		return /* @__PURE__ */ React$1.createElement(FrameworkContext.Provider, { value: frameworkContextRef.current }, /* @__PURE__ */ React$1.createElement(RouterProvider, { router: routerRef.current }));
++		return /* @__PURE__ */ React$1.createElement(FrameworkContext.Provider, { value: frameworkContextRef.current }, /* @__PURE__ */ React$1.createElement(RouterProvider, { router: routerRef.current, useTransitions }));
+ 	};
+ }
+ function processRoutes(routes, context, manifest, routeModules, parentId) {

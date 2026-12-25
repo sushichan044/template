@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "cloudflare.config.ts",
+    "server/app.ts",
+    "dev/auth.ts",
+    "app/components/ui/index.ts",
+    "app/hooks/useAPIClient.ts",
+    "app/hooks/useIsHydrated.ts",
+    "app/middleware.server.ts",
+    "server/middleware/auth.ts"
+  ],
+  "ignoreDependencies": ["@svgr/plugin-jsx", "fs-fixture"]
+}

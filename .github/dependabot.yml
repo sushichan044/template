@@ -1,0 +1,56 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /packages/create/templates/hono/owned
+      - /packages/create/templates/spa/owned
+      - /packages/create/templates/ts-lib/owned
+      - /packages/create/templates/ts-monorepo/owned
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 1
+    groups:
+      major:
+        update-types:
+          - major
+      non-major:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/setup-env
+      - /packages/create/templates/go/owned/.github/actions/setup
+      - /packages/create/templates/go/owned/.github/workflows
+      - /packages/create/templates/hono/owned/.github/workflows
+      - /packages/create/templates/js/owned/.github/actions/setup-env
+      - /packages/create/templates/js/owned/.github/workflows
+      - /packages/create/templates/lib/owned/.github/workflows
+      - /packages/create/templates/spa/owned/.github/workflows
+      - /packages/create/templates/ts-lib/owned/.github/workflows
+      - /packages/create/templates/ts-monorepo/owned/.github/workflows
+      - /packages/create/templates/web/owned/.github/workflows
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 1
+    groups:
+      major:
+        update-types:
+          - major
+      non-major:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: gomod
+    directory: /packages/create/templates/go/starter
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 1
