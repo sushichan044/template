@@ -1,5 +1,5 @@
+import * as v from "valibot";
 import { parse } from "yaml";
-import { z } from "zod";
 
 export const kinds = ["ts-lib", "ts-monorepo", "spa", "hono", "go"] as const;
 
@@ -26,12 +26,12 @@ export const detectionFiles = [
   "react-router.config.ts",
 ];
 
-const manifestSchema = z.looseObject({
-  dependencies: z.record(z.string(), z.string()).default({}),
-  devDependencies: z.record(z.string(), z.string()).default({}),
+const manifestSchema = v.looseObject({
+  dependencies: v.optional(v.record(v.string(), v.string()), {}),
+  devDependencies: v.optional(v.record(v.string(), v.string()), {}),
 });
 
-const monorepoSchema = z.object({ packages: z.array(z.string()).min(1) });
+const monorepoSchema = v.object({ packages: v.pipe(v.array(v.string()), v.minLength(1)) });
 
 /**
  * Returns undefined when unsure, so that the user has to pass `--kind`.
@@ -43,14 +43,14 @@ export const detectKind = (
   if (manifest === undefined) {
     return files["go.mod"] === undefined ? undefined : "go";
   }
-  const { dependencies, devDependencies } = manifestSchema.parse(JSON.parse(manifest));
+  const { dependencies, devDependencies } = v.parse(manifestSchema, JSON.parse(manifest));
   if ("react-router" in dependencies) {
     if ("hono" in dependencies) {
       return "hono";
     }
     return /\bssr:\s*false\b/u.test(files["react-router.config.ts"] ?? "") ? "spa" : undefined;
   }
-  if (monorepoSchema.safeParse(parse(files["pnpm-workspace.yaml"] ?? "")).success) {
+  if (v.is(monorepoSchema, parse(files["pnpm-workspace.yaml"] ?? ""))) {
     return "ts-monorepo";
   }
   return "vite-plus" in devDependencies ? "ts-lib" : undefined;
