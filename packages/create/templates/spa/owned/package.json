@@ -14,7 +14,6 @@
   },
   "devDependencies": {
     "@react-router/dev": "8.5.4",
-    "@sushichan044/vite-config": "catalog:dev",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "catalog:dev",
     "@types/react": "19.3.4",

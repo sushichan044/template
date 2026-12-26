@@ -21,7 +21,6 @@
     "@cloudflare/vite-plugin": "2.0.3",
     "@iconify/json": "2.2.569",
     "@react-router/dev": "8.5.4",
-    "@sushichan044/vite-config": "catalog:dev",
     "@svgr/core": "8.1.0",
     "@svgr/plugin-jsx": "8.1.0",
     "@tailwindcss/vite": "4.3.5",

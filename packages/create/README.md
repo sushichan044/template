@@ -42,4 +42,4 @@ Versions are never downgraded.
 
 `CLAUDE.md` becomes a link to `AGENTS.md`. When both exist with different contents, it is kept and you are told.
 
-`vite.config.ts` cannot be merged, so shared settings reach existing projects through `@sushichan044/vite-config`.
+`vite.config.ts` is in `starter/`, so an existing project keeps its own settings.

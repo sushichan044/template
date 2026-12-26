@@ -4,7 +4,6 @@ allowBuilds:
 
 catalogs:
   dev:
-    "@sushichan044/vite-config": 0.1.0
     "@types/node": 26.6.12
     "@virtual-live-lab/tsconfig": 2.1.23
     knip: 6.56.0

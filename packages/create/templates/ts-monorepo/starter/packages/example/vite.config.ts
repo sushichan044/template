@@ -1,6 +1,24 @@
-import { pack } from "@sushichan044/vite-config/lib";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  pack: [{ ...pack, entry: ["src/index.ts"] }],
+  pack: [
+    {
+      attw: { level: "error", profile: "esm-only" },
+      clean: true,
+      dts: {
+        generator: "tsgo",
+      },
+      entry: ["src/index.ts"],
+      fixedExtension: true,
+      format: "esm",
+      fromVite: true,
+      minify: "dce-only",
+      nodeProtocol: true,
+      outDir: "dist",
+      publint: true,
+      sourcemap: false,
+      treeshake: true,
+      unused: true,
+    },
+  ],
 });
