@@ -1,14 +1,13 @@
 {
   "name": "@sushichan044/create",
   "version": "0.0.0",
-  "private": true,
   "description": "Bingo template that starts and updates TypeScript, Cloudflare and Go repositories.",
   "keywords": [],
   "homepage": "https://github.com/sushichan044/template#readme",
   "bugs": {
     "url": "https://github.com/sushichan044/template/issues"
   },
-  "license": "",
+  "license": "MIT",
   "author": {
     "name": "sushichan044",
     "url": "https://github.com/sushichan044"
@@ -41,6 +40,7 @@
   "dependencies": {
     "bingo": "0.18.1",
     "semver": "7.7.3",
+    "valibot": "1.6.0",
     "yaml": "2.8.2",
     "zod": "4.4.3"
   },

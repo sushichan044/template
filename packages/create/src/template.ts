@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { createTemplate } from "bingo";
+import * as v from "valibot";
 import { parse } from "yaml";
-import { z } from "zod";
 
 import type { Kind } from "./kinds.ts";
 import { detectionFiles, detectKind, layers } from "./kinds.ts";
@@ -14,6 +14,7 @@ import {
   mergeTsconfig,
   mergeWorkspace,
 } from "./merge.ts";
+import { optionsSchema } from "./options.ts";
 
 interface Directory {
   [name: string]: Directory | string;
@@ -113,12 +114,12 @@ const render = (
   );
 };
 
-const workspaceSchema = z.object({
-  catalogs: z.object({ dev: z.object({ "vite-plus": z.string() }) }),
+const workspaceSchema = v.object({
+  catalogs: v.object({ dev: v.object({ "vite-plus": v.string() }) }),
 });
 
-const playwrightSchema = z.object({
-  devDependencies: z.object({ playwright: z.string().optional() }).optional(),
+const playwrightSchema = v.object({
+  devDependencies: v.optional(v.object({ playwright: v.optional(v.string()) })),
 });
 
 /**
@@ -131,17 +132,17 @@ const readVersions = (files: Files): Record<string, string> => {
   if (workspace === undefined || manifest === undefined) {
     return {};
   }
-  const { catalogs } = workspaceSchema.parse(parse(workspace));
-  const { devDependencies } = playwrightSchema.parse(JSON.parse(manifest));
+  const { catalogs } = v.parse(workspaceSchema, parse(workspace));
+  const { devDependencies } = v.parse(playwrightSchema, JSON.parse(manifest));
   return {
     __PLAYWRIGHT_VERSION__: devDependencies?.playwright?.replace(/^[\^~]/u, "") ?? "",
     __VITE_PLUS_VERSION__: catalogs.dev["vite-plus"],
   };
 };
 
-const packageJsonSchema = z.looseObject({
-  name: z.string().optional(),
-  repository: z.union([z.string(), z.looseObject({ url: z.string() })]).optional(),
+const packageJsonSchema = v.looseObject({
+  name: v.optional(v.string()),
+  repository: v.optional(v.union([v.string(), v.looseObject({ url: v.string() })])),
 });
 
 /**
@@ -161,7 +162,7 @@ const inferNames = (files: Readonly<Record<string, string>>) => {
   if (manifest === undefined) {
     return parseRepository(files["go.mod"] ?? "");
   }
-  const { name, repository } = packageJsonSchema.parse(JSON.parse(manifest));
+  const { name, repository } = v.parse(packageJsonSchema, JSON.parse(manifest));
   const url = typeof repository === "string" ? repository : repository?.url;
   return { ...parseRepository(url ?? ""), name };
 };
@@ -171,24 +172,7 @@ export default createTemplate({
     description: "Starts and updates TypeScript, Cloudflare and Go repositories.",
     name: "@sushichan044/create",
   },
-  options: {
-    existing: z
-      .record(z.string(), z.string())
-      .optional()
-      .describe("Existing files that the template merges into"),
-    kind: z
-      .union([
-        z.literal("ts-lib"),
-        z.literal("ts-monorepo"),
-        z.literal("spa"),
-        z.literal("hono"),
-        z.literal("go"),
-      ])
-      .describe("What to create"),
-    name: z.string().optional().describe("npm package name, if it differs from the repository"),
-    owner: z.string().describe("GitHub owner"),
-    repository: z.string().describe("GitHub repository name"),
-  },
+  options: optionsSchema.shape,
   prepare({ files }) {
     const existing: Record<string, string> = {};
     for (const file of EXISTING_FILES) {

@@ -6,11 +6,11 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { prepareOptions, runTemplate, runTemplateCli } from "bingo";
-import { z } from "zod";
 
+import { optionsSchema } from "../src/options.ts";
 import template, { EXISTING_FILES, parseRepository } from "../src/template.ts";
 
-// Add CLI entries here when adding options to src/template.ts.
+// Add CLI entries here when adding options to src/options.ts.
 const templateOptions = {
   kind: { type: "string" },
   name: { type: "string" },
@@ -66,7 +66,7 @@ function readMode(): "setup" | "transition" | undefined {
 }
 
 function parseTemplateOptions(values: unknown) {
-  const result = z.object(template.options).safeParse(values);
+  const result = optionsSchema.safeParse(values);
   if (!result.success) {
     const names = [...new Set(result.error.issues.map((issue) => `--${issue.path.join(".")}`))];
     throw new Error(
@@ -101,7 +101,7 @@ async function transition() {
     directory,
     existing: {
       ...readOrigin(directory),
-      ...z.object(template.options).partial().parse(provided),
+      ...optionsSchema.partial().parse(provided),
     },
     files,
     offline,
