@@ -280,30 +280,6 @@ importers:
         specifier: catalog:dev
         version: 1.11.1(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0)(yaml@2.8.2))(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0(@voidzero-dev/vite-plus-core@8.4.4001)(yaml@2.8.2))(vitest@5.1.2)(yaml@2.8.2)
 
-  packages/vite-config:
-    devDependencies:
-      '@arethetypeswrong/core':
-        specifier: catalog:dev
-        version: 0.18.5
-      '@types/node':
-        specifier: catalog:dev
-        version: 26.6.12
-      '@virtual-live-lab/tsconfig':
-        specifier: catalog:dev
-        version: 2.1.23(typescript@7.0.2)
-      publint:
-        specifier: catalog:dev
-        version: 0.3.25
-      typescript:
-        specifier: catalog:dev
-        version: 7.0.2
-      unplugin-unused:
-        specifier: catalog:dev
-        version: 0.6.0(@voidzero-dev/vite-plus-core@8.4.4001)(yaml@2.9.0)
-      vite-plus:
-        specifier: catalog:dev
-        version: 1.11.1(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0)(yaml@2.9.0))(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0(@voidzero-dev/vite-plus-core@8.4.4001)(yaml@2.9.0))(vitest@5.1.2)(yaml@2.9.0)
-
 packages:
 
   '@andrewbranch/untar.js@1.0.3':
@@ -3428,6 +3404,7 @@ snapshots:
       - vite
       - webpack
       - yaml
+    optional: true
 
   unplugin@3.3.0(@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0)(yaml@2.8.2)):
     dependencies:
@@ -3444,6 +3421,7 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@arethetypeswrong/core@0.18.5)(@types/node@26.6.12)(publint@0.3.25)(typescript@7.0.2)(unplugin-unused@0.6.0)(yaml@2.9.0)'
+    optional: true
 
   valibot@1.6.0(typescript@7.0.2):
     optionalDependencies:

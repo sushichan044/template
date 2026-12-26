@@ -9,7 +9,6 @@ catalogs:
     "@arethetypeswrong/core": 0.18.5
     "@types/node": 26.6.12
     "@virtual-live-lab/tsconfig": 2.1.23
-    "@sushichan044/vite-config": 0.1.0
     pkg-pr-new: 0.0.95
     publint: 0.3.25
     typescript: 7.0.2

@@ -13,7 +13,6 @@ Starts new repositories, and updates existing ones, from one set of [Bingo](http
 ## Packages
 
 - [`@sushichan044/create`](./packages/create): the templates.
-- [`@sushichan044/vite-config`](./packages/vite-config): the Vite+ settings that the generated projects import.
 
 ## Development
 
