@@ -33,15 +33,19 @@ if (kind === undefined) {
 
 const packages = path.join(import.meta.dirname, "../..");
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "smoke-"));
-const project = process.argv[3] ?? path.join(temporary, "my-repo");
+const project = process.argv[3] ?? path.join(temporary, "github.com/me/my-repo");
 
 const generator = path.join(packages, "create/dist/index.mjs");
-const options = `--kind ${kind} --owner me --repository my-repo --offline --skip-requests`;
-run(`node "${generator}" --directory "${project}" ${options}`, temporary, {
+// The same state as after `ghq create me/my-repo`.
+fs.mkdirSync(project, { recursive: true });
+run("git init --quiet", project);
+run(`node "${generator}" --kind ${kind} --owner me --offline --skip-requests`, project, {
   ...process.env,
   VP_CREATE_INTERACTIVE: "0",
 });
-run("git init --quiet", project);
+if (fs.readlinkSync(path.join(project, "CLAUDE.md")) !== "AGENTS.md") {
+  throw new Error("`CLAUDE.md` does not link to `AGENTS.md`.");
+}
 
 if (kind !== "go") {
   // The shared settings may not be published yet, so use the ones from this repository.

@@ -35,6 +35,44 @@ test.for([
   expect(await produce(kind, "transition")).not.toHaveProperty([file]);
 });
 
+describe("CLAUDE.md", () => {
+  const link = { commands: ["ln -sf AGENTS.md CLAUDE.md"] };
+  const transition = (existing: Record<string, string>) =>
+    produceTemplate(template, {
+      mode: "transition",
+      offline: true,
+      options: { existing, kind: "go", owner: "me", repository: "my-repo" },
+    });
+
+  test.for(kinds)("links to AGENTS.md in %s", async (kind) => {
+    const { files, scripts } = await produceTemplate(template, {
+      mode: "setup",
+      offline: true,
+      options: { kind, owner: "me", repository: "my-repo" },
+    });
+    expect(files).toHaveProperty(["AGENTS.md"]);
+    expect(files).not.toHaveProperty(["CLAUDE.md"]);
+    expect(scripts).toMatchObject([link]);
+  });
+
+  test.for([
+    { existing: { "AGENTS.md": "mine" } as Record<string, string>, name: "is missing" },
+    { existing: { "AGENTS.md": "mine", "CLAUDE.md": "mine" }, name: "is the same" },
+    { existing: { "AGENTS.md": "mine", "CLAUDE.md": "@AGENTS.md\n" }, name: "imports AGENTS.md" },
+    { existing: { "CLAUDE.md": "mine" }, name: "is the only file" },
+  ])("links and keeps the instructions when it $name", async ({ existing }) => {
+    const { files, scripts } = await transition(existing);
+    expect(files).toHaveProperty(["AGENTS.md"], "mine");
+    expect(scripts).toMatchObject([link]);
+  });
+
+  test("is kept when it has instructions of its own", async () => {
+    const { scripts, suggestions } = await transition({ "AGENTS.md": "a", "CLAUDE.md": "b" });
+    expect(scripts).toBeUndefined();
+    expect(suggestions).toHaveLength(1);
+  });
+});
+
 test.for([
   { expected: { owner: "me", repository: "x" }, url: "git+https://github.com/me/x.git" },
   { expected: { owner: "me", repository: "x.dev" }, url: "git@github.com:me/x.dev.git" },

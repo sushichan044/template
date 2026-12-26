@@ -5,8 +5,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
+import * as prompts from "@clack/prompts";
 import { prepareOptions, runTemplate, runTemplateCli } from "bingo";
 
+import { kinds } from "../src/kinds.ts";
 import { optionsSchema } from "../src/options.ts";
 import template, { EXISTING_FILES, parseRepository } from "../src/template.ts";
 
@@ -40,14 +42,29 @@ function readExistingFiles(directory: string) {
 }
 
 /**
- * Names from the `origin` remote, for projects whose files do not mention their repository.
+ * Names from the `origin` remote, or from the path that ghq gives a repository, for projects whose
+ * files do not mention their repository.
  */
-function readOrigin(directory: string) {
+function inferRepository(directory: string) {
   const { stdout } = spawnSync("git", ["remote", "get-url", "origin"], {
     cwd: directory,
     encoding: "utf8",
   });
-  return parseRepository(stdout);
+  const [host, owner, repository] = path.resolve(directory).split(path.sep).slice(-3);
+  return {
+    ...(host === "github.com" ? { owner, repository } : {}),
+    ...parseRepository(stdout),
+  };
+}
+
+/**
+ * Whether the directory is a repository without files, such as one from `ghq create`.
+ */
+function isEmptyRepository(directory: string) {
+  if (!fs.existsSync(path.join(directory, ".git"))) {
+    return false;
+  }
+  return fs.readdirSync(directory).every((name) => name === ".git" || name === ".DS_Store");
 }
 
 /**
@@ -63,6 +80,12 @@ function readMode(): "setup" | "transition" | undefined {
     return values.mode;
   }
   throw new Error(`Invalid --mode "${String(values.mode)}". Use setup or transition.`);
+}
+
+function logSuggestions(suggestions: readonly string[] = []) {
+  for (const suggestion of suggestions) {
+    console.log(suggestion);
+  }
 }
 
 function parseTemplateOptions(values: unknown) {
@@ -100,13 +123,13 @@ async function transition() {
   const prepared = await prepareOptions(template, {
     directory,
     existing: {
-      ...readOrigin(directory),
+      ...inferRepository(directory),
       ...optionsSchema.partial().parse(provided),
     },
     files,
     offline,
   });
-  await runTemplate(template, {
+  const { suggestions } = await runTemplate(template, {
     directory,
     files,
     mode: "transition",
@@ -114,6 +137,60 @@ async function transition() {
     offline,
     skips: { requests: skipRequests, files: skipFiles, scripts: skipScripts },
   });
+  logSuggestions(suggestions);
+  return 0;
+}
+
+async function ask<T>(prompt: Promise<T | symbol>): Promise<T> {
+  const answer = await prompt;
+  if (prompts.isCancel(answer)) {
+    throw new Error("Cancelled.");
+  }
+  return answer as T;
+}
+
+async function promptForMissing(values: { kind?: string; owner?: string }) {
+  const kind =
+    values.kind ??
+    (await ask(
+      prompts.select({
+        message: "What to create (--kind)",
+        options: kinds.map((value) => ({ value })),
+      }),
+    ));
+  const owner =
+    values.owner ??
+    (await ask(
+      prompts.text({
+        message: "GitHub owner (--owner)",
+        validate: (value) => ((value ?? "") === "" ? "Please enter a value." : undefined),
+      }),
+    ));
+  return { ...values, kind, owner };
+}
+
+// Bingo's CLI refuses a directory that exists, so an empty repository is filled
+// through its programmatic API. Nothing is committed.
+async function setupEmptyRepository(directory: string, interactive: boolean) {
+  const { values } = parseArgs({ options: cliOptions });
+  const known = {
+    repository: path.basename(path.resolve(directory)),
+    ...inferRepository(directory),
+    ...values,
+  };
+  const { suggestions } = await runTemplate(template, {
+    directory,
+    mode: "setup",
+    offline: values.offline,
+    options: parseTemplateOptions(interactive ? await promptForMissing(known) : known),
+    skips: {
+      requests: values["skip-requests"],
+      files: values["skip-files"],
+      scripts: values["skip-scripts"],
+    },
+  });
+  console.log(`Wrote the template to ${path.resolve(directory)}. Review and commit it.`);
+  logSuggestions(suggestions);
   return 0;
 }
 
@@ -123,7 +200,17 @@ async function main() {
   if (mode === "transition" && !isHelp) {
     return transition();
   }
-  if (process.env["VP_CREATE_INTERACTIVE"] !== "0" || isHelp) {
+  const isInteractive = process.env["VP_CREATE_INTERACTIVE"] !== "0";
+  const { directory: requested } = parseArgs({
+    options: cliOptions,
+    strict: false,
+    allowPositionals: true,
+  }).values;
+  const target = typeof requested === "string" ? requested : ".";
+  if (!isHelp && isEmptyRepository(target)) {
+    return setupEmptyRepository(target, isInteractive && process.stdin.isTTY);
+  }
+  if (isInteractive || isHelp) {
     // Bingo's CLI selects transition mode in a directory that contains `.git`
     // unless the mode is set.
     if (mode === undefined) {
