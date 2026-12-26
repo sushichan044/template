@@ -36,7 +36,31 @@ const mergers = {
 /**
  * The files of an existing project that the template reads.
  */
-export const EXISTING_FILES = [...new Set([...Object.keys(mergers), ...detectionFiles])];
+export const EXISTING_FILES = [
+  ...new Set([...Object.keys(mergers), ...detectionFiles, "CLAUDE.md"]),
+];
+
+/**
+ * Bingo only writes regular files, so the link is made by a script.
+ */
+const linkClaude = {
+  commands: ["ln -sf AGENTS.md CLAUDE.md"],
+  onFailSuggestion: "Run `ln -sf AGENTS.md CLAUDE.md`, which failed.",
+  phase: 0,
+};
+
+/**
+ * The project's own agent instructions, from `CLAUDE.md` when that is the only file with any.
+ */
+const readInstructions = (existing: Readonly<Record<string, string | undefined>>) => {
+  const agents = existing["AGENTS.md"];
+  const claude = existing["CLAUDE.md"];
+  const own = claude?.trim() === "@AGENTS.md" ? undefined : claude;
+  return {
+    canLink: own === undefined || agents === undefined || own === agents,
+    contents: agents ?? own,
+  };
+};
 
 /**
  * Npm renames or drops these when it packs them, so they are stored with an underscore.
@@ -190,8 +214,9 @@ export default createTemplate({
   produce({ options }) {
     const { existing = {}, kind } = options;
     const files = readLayers(kind, "owned");
+    const { canLink, contents: instructions } = readInstructions(existing);
     for (const [file, merge] of Object.entries(mergers)) {
-      const current = existing[file];
+      const current = file === "AGENTS.md" ? instructions : existing[file];
       const template = files.get(file);
       // `mise.toml` repeats the version of Vite+, so it is merged after rendering.
       if (current !== undefined && template !== undefined && file !== "mise.toml") {
@@ -203,7 +228,16 @@ export default createTemplate({
     if (currentMise !== undefined && templateMise !== undefined) {
       rendered.set("mise.toml", mergeMise(currentMise, templateMise));
     }
-    return { files: toDirectory(rendered) };
+    return {
+      files: toDirectory(rendered),
+      ...(canLink
+        ? { scripts: [linkClaude] }
+        : {
+            suggestions: [
+              "`CLAUDE.md` differs from `AGENTS.md`, so it was kept. Move what you need to `AGENTS.md` and run `ln -sf AGENTS.md CLAUDE.md`.",
+            ],
+          }),
+    };
   },
   setup({ options }) {
     const files = readLayers(options.kind, "starter");

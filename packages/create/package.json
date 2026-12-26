@@ -38,6 +38,7 @@
     "build": "vp pack"
   },
   "dependencies": {
+    "@clack/prompts": "1.9.0",
     "bingo": "0.18.1",
     "semver": "7.7.3",
     "valibot": "1.6.0",
