@@ -39,16 +39,16 @@
   },
   "dependencies": {
     "@clack/prompts": "1.9.0",
-    "bingo": "0.18.1",
-    "semver": "7.7.3",
+    "bingo": "0.18.2",
+    "semver": "7.8.6",
     "valibot": "1.6.0",
-    "yaml": "2.8.2",
-    "zod": "4.4.3"
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:dev",
     "@types/node": "catalog:dev",
-    "@types/semver": "7.7.1",
+    "@types/semver": "7.8.0",
     "@virtual-live-lab/tsconfig": "catalog:dev",
     "publint": "catalog:dev",
     "typescript": "catalog:dev",
