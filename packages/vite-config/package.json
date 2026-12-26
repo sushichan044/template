@@ -1,6 +1,6 @@
 {
   "name": "@sushichan044/vite-config",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Shared Vite+ settings for libraries and React Router apps.",
   "keywords": [],
   "homepage": "https://github.com/sushichan044/template#readme",
