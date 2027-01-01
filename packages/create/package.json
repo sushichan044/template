@@ -50,10 +50,13 @@
     "@types/node": "catalog:dev",
     "@types/semver": "7.7.1",
     "@virtual-live-lab/tsconfig": "catalog:dev",
+    "@vitest/browser-playwright": "catalog:dev",
+    "playwright": "*",
     "publint": "catalog:dev",
     "typescript": "catalog:dev",
     "unplugin-unused": "catalog:dev",
-    "vite-plus": "catalog:dev"
+    "vite-plus": "catalog:dev",
+    "vitest": "catalog:dev"
   },
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
